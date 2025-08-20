@@ -1,0 +1,193 @@
+/* Base Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #1e1e2f, #3e0b75);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+}
+
+/* Navbar / Logo */
+nav {
+  padding: 15px 0;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+
+.logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 15px #9b4dff;
+}
+
+/* Chat Container */
+.container {
+  width: calc(100% - 20px); /* Prevent horizontal overflow */
+  max-width: 960px;
+  height: 60vh;
+  margin: 20px auto;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 20px #7f5eff;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+/* Scrollbar Styling */
+.container::-webkit-scrollbar {
+  width: 8px;
+}
+.container::-webkit-scrollbar-thumb {
+  background: #9b4dff;
+  border-radius: 8px;
+}
+
+/* Messages */
+.message {
+  max-width: 70%;
+  padding: 10px 15px;
+  font-size: 1rem;
+  border-radius: 14px;
+  word-break: break-word;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.left {
+  align-self: flex-start;
+  background: #2a2a2a;
+  border-left: 4px solid #9b4dff;
+}
+
+.right {
+  align-self: flex-end;
+  background: #5f00a2;
+  border-right: 4px solid #ffec00;
+}
+
+.notify {
+  align-self: center;
+  background: #000000cc;
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Send Message Section */
+.send {
+  margin-top: auto;
+  padding: 20px;
+  width: 100%;
+}
+
+#send-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 960px;
+  margin: 0 auto;
+  gap: 10px;
+  padding: 0 10px;
+  flex-wrap: wrap; /* Allow wrapping on small screens */
+}
+
+#messageInp {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-size: 1rem;
+  background: white;
+  color: black;
+}
+
+.btn {
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #9b4dff, #ff6ac1);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 0 12px #9b4dff;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Media Queries for Full Responsiveness */
+@media (max-width: 768px) {
+  .container {
+    height: 55vh;
+    padding: 15px;
+    margin-right: 10px;
+    width: 100vw; /* prevent overflow */
+  }
+
+  .message {
+    max-width: 85%;
+    font-size: 0.9rem;
+  }
+
+  #send-container {
+    flex-direction: column;
+  }
+
+  #messageInp, .btn {
+    width: 100%;
+  }
+
+  .btn {
+    margin-top: 10px;
+    width: 50%;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    height: 60vh;
+    margin-right: 10px;
+  }
+
+  .logo {
+    width: 50px;
+    height: 50px;
+  }
+
+  .btn {
+    width: 50%;
+  }
+}
